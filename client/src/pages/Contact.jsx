@@ -128,7 +128,7 @@ function Contact() {
     /* Send To Backend */
 
     const response = await fetch(
-      "http://localhost:5000/contact",
+     https://portfolio-7744.onrender.com,
       {
 
         method: "POST",
