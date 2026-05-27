@@ -130,7 +130,7 @@ function Contact() {
 
       const response = await fetch(
 
-        "https://portfolio-7744.onrender.com/contact",
+       "https://portfolio-7744.onrender.com/contact",
 
         {
 
