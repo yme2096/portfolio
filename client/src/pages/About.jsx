@@ -35,7 +35,7 @@ function About() {
           <p className="text-gray-300 text-xl max-w-3xl mx-auto leading-relaxed">
 
             Passionate full stack developer focused on building
-            modern applications and immersive digital experiences.
+            scalable modern applications and immersive digital experiences.
 
           </p>
 
@@ -58,21 +58,23 @@ function About() {
             <p className="text-gray-300 text-lg leading-relaxed mb-8">
 
               Started learning programming with a strong interest
-              in software development and problem solving.
+              in software development, problem solving and modern technologies.
 
             </p>
 
             <p className="text-gray-300 text-lg leading-relaxed mb-8">
 
               Focused on Java, DSA, React and full stack development
-              while building modern projects and improving engineering skills.
+              while building production-level projects like realtime chat applications,
+              ecommerce platforms and cloud deployed systems.
 
             </p>
 
             <p className="text-gray-300 text-lg leading-relaxed">
 
-              Passionate about creating premium digital experiences
-              and becoming a highly skilled software engineer.
+              Focused on building scalable full stack applications,
+              real-time communication systems and modern user experiences
+              while continuously improving backend engineering and problem solving skills.
 
             </p>
 
@@ -86,7 +88,7 @@ function About() {
 
               <h2 className="text-5xl font-bold text-cyan-300 mb-4">
 
-                10+
+                20+
 
               </h2>
 
@@ -102,13 +104,13 @@ function About() {
 
               <h2 className="text-5xl font-bold text-cyan-300 mb-4">
 
-                3+
+                4+
 
               </h2>
 
               <p className="text-gray-300">
 
-                Projects Built
+                Production Projects Built
 
               </p>
 
@@ -167,11 +169,22 @@ function About() {
               "Java",
               "Node.js",
               "Express.js",
-              "SQL",
-              "DSA",
-              "Git",
+              "MongoDB",
+              "MySQL",
+              "Socket.IO",
+              "WebRTC",
+              "Redis",
+              "JWT Authentication",
+              "Cloudinary",
               "Tailwind CSS",
-              "REST APIs"
+              "REST APIs",
+              "Framer Motion",
+              "Git & GitHub",
+              "Full Stack Development",
+              "DSA",
+              "Deployment",
+              "Vercel",
+              "Render"
             ].map((skill, index) => (
 
               <motion.div

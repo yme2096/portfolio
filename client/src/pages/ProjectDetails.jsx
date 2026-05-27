@@ -1,17 +1,19 @@
 import { useParams } from "react-router-dom"
 import projectData from "../data/projectData"
+
 function ProjectDetails() {
 
   const { name } = useParams()
 
-const project = projectData.find(
-  (item) => item.id === name
-)
+  const project = projectData.find(
+    (item) => item.id === name
+  )
+
   return (
 
     <div className="min-h-screen bg-black text-white px-10 py-24 relative overflow-hidden">
 
-      {/* Glow */}
+      {/* Glow Effects */}
 
       <div className="absolute top-[-100px] left-[-100px] w-[300px] h-[300px] bg-cyan-500 opacity-20 blur-[120px] rounded-full"></div>
 
@@ -23,50 +25,54 @@ const project = projectData.find(
 
         <h1 className="text-6xl font-bold mb-8">
 
-        {project.title}
+          {project.title}
 
         </h1>
 
         {/* Banner */}
 
-        <div className="h-[450px] rounded-[40px] bg-gradient-to-br from-cyan-400/20 to-blue-500/20 mb-16"></div>
-
+<img
+  src={project.image}
+  alt={project.title}
+  className="h-[450px] w-full object-cover rounded-[40px] mb-16 border border-white/10"
+/>
         {/* Buttons */}
 
-<div className="flex gap-6 mb-20">
+        <div className="flex gap-6 mb-20">
 
-  {/* Live Demo Button */}
+          {/* Live Demo */}
 
-  <a
-    href={project.live}
-    target="_blank"
-    rel="noopener noreferrer"
-    className="px-8 py-4 rounded-full bg-cyan-400 text-black font-semibold hover:bg-cyan-300 transition duration-300"
-  >
+          <a
+            href={project.live}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-8 py-4 rounded-full bg-cyan-400 text-black font-semibold hover:bg-cyan-300 transition duration-300"
+          >
 
-    Live Demo
+            Live Demo
 
-  </a>
+          </a>
 
-  {/* GitHub Button */}
+          {/* GitHub */}
 
-  <a
-    href={project.github}
-    target="_blank"
-    rel="noopener noreferrer"
-    className="px-8 py-4 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 transition duration-300"
-  >
+          <a
+            href={project.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-8 py-4 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 transition duration-300"
+          >
 
-    GitHub
+            GitHub
 
-  </a>
+          </a>
 
-</div>
-        {/* Grid */}
+        </div>
+
+        {/* Main Grid */}
 
         <div className="grid md:grid-cols-2 gap-16">
 
-          {/* Left */}
+          {/* Left Side */}
 
           <div>
 
@@ -78,7 +84,7 @@ const project = projectData.find(
 
             <p className="text-gray-300 text-lg leading-relaxed mb-12">
 
-             {project.description}
+              {project.description}
 
             </p>
 
@@ -90,19 +96,19 @@ const project = projectData.find(
 
             <div className="space-y-5 text-lg text-gray-300">
 
-  {project.features.map((feature, index) => (
+              {project.features.map((feature, index) => (
 
-    <p key={index}>
-      ✔ {feature}
-    </p>
+                <p key={index}>
+                  ✔ {feature}
+                </p>
 
-  ))}
+              ))}
 
-</div>
+            </div>
 
           </div>
 
-          {/* Right */}
+          {/* Right Side */}
 
           <div>
 
@@ -112,22 +118,22 @@ const project = projectData.find(
 
             </h2>
 
-           <div className="flex flex-wrap gap-4 mb-16">
+            <div className="flex flex-wrap gap-4 mb-16">
 
-  {project.tech.map((item, index) => (
+              {project.tech.map((item, index) => (
 
-    <div
-      key={index}
-      className="px-5 py-3 rounded-full bg-cyan-400/10 border border-cyan-300/20 text-cyan-200"
-    >
+                <div
+                  key={index}
+                  className="px-5 py-3 rounded-full bg-cyan-400/10 border border-cyan-300/20 text-cyan-200"
+                >
 
-      {item}
+                  {item}
 
-    </div>
+                </div>
 
-  ))}
+              ))}
 
-</div>
+            </div>
 
             <h2 className="text-4xl font-semibold mb-8 text-cyan-300">
 
@@ -137,8 +143,8 @@ const project = projectData.find(
 
             <p className="text-gray-300 text-lg leading-relaxed mb-12">
 
-             
-{project.learned}
+              {project.learned}
+
             </p>
 
             <h2 className="text-4xl font-semibold mb-8 text-cyan-300">
@@ -149,7 +155,7 @@ const project = projectData.find(
 
             <p className="text-gray-300 text-lg leading-relaxed">
 
-             {project.challenges}
+              {project.challenges}
 
             </p>
 

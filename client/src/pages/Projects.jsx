@@ -1,73 +1,14 @@
 import { motion } from "framer-motion"
 import { Link } from "react-router-dom"
+import projectData from "../data/projectData"
+
 function Projects() {
-
-  const projects = [
-
-    {
-      title: "Real-Time Chat App",
-
-      description:
-        "A full stack real-time chat application with live messaging and responsive UI.",
-
-      tech: ["React", "Node.js", "Socket.io", "Tailwind"],
-
-      github: "#",
-
-      live: "#",
-
-      learned:
-        "Learned real-time socket communication, frontend state management and backend integration.",
-
-      skills:
-        "Implemented authentication flow, real-time messaging and responsive UI design."
-    },
-
-    {
-      title: "Portfolio Website",
-
-      description:
-        "Modern glassmorphism portfolio website with futuristic UI and animations.",
-
-      tech: ["React", "Tailwind", "JavaScript"],
-
-      github: "#",
-
-      live: "#",
-
-      learned:
-        "Learned component architecture, animations and responsive design.",
-
-      skills:
-        "Implemented glassmorphism UI, popup animations and reusable components."
-    },
-
-    {
-      title: "Task Manager App",
-
-      description:
-        "Task management application for organizing daily activities and productivity.",
-
-      tech: ["React", "Express", "SQL"],
-
-      github: "#",
-
-      live: "#",
-
-      learned:
-        "Learned CRUD operations, REST APIs and backend integration.",
-
-      skills:
-        "Implemented task management features and API handling."
-    }
-
-  ]
 
   return (
 
     <div className="min-h-screen bg-black text-white relative overflow-hidden px-10 py-24">
 
-      {/* Glow */}
+      {/* Glow Effects */}
 
       <div className="absolute top-[-100px] left-[-100px] w-[300px] h-[300px] bg-cyan-500 opacity-20 blur-[120px] rounded-full"></div>
 
@@ -95,26 +36,26 @@ function Projects() {
 
       <div className="space-y-16 relative z-10">
 
-        {projects.map((project, index) => (
+        {projectData.map((project, index) => (
 
           <motion.div
-  key={index}
+            key={project.id}
 
-  initial={{ opacity: 0, y: 60 }}
+            initial={{ opacity: 0, y: 60 }}
 
-  whileInView={{ opacity: 1, y: 0 }}
+            whileInView={{ opacity: 1, y: 0 }}
 
-  transition={{ duration: 0.7, delay: index * 0.2 }}
+            transition={{ duration: 0.7, delay: index * 0.2 }}
 
-  viewport={{ once: true }}
+            viewport={{ once: true }}
 
-  whileHover={{
-    scale: 1.02,
-    y: -10
-  }}
+            whileHover={{
+              scale: 1.02,
+              y: -10
+            }}
 
-  className="bg-white/5 border border-white/10 backdrop-blur-2xl rounded-[35px] p-12 hover:shadow-[0_0_40px_rgba(0,255,255,0.15)] transition duration-500"
->
+            className="bg-white/5 border border-white/10 backdrop-blur-2xl rounded-[35px] p-12 hover:shadow-[0_0_40px_rgba(0,255,255,0.15)] transition duration-500"
+          >
 
             <div className="grid md:grid-cols-2 gap-14">
 
@@ -122,26 +63,39 @@ function Projects() {
 
               <div>
 
-                {/* Image Placeholder */}
+               {/* Project Image */}
 
-                <div className="h-72 rounded-3xl bg-gradient-to-br from-cyan-400/20 to-blue-500/20 mb-8"></div>
+<img
+  src={project.image}
+  alt={project.title}
+  className="h-72 w-full object-cover rounded-3xl mb-8 border border-white/10"
+/>
+                {/* Buttons */}
 
                 <div className="flex gap-5">
+
+                  {/* Live Demo */}
 
                   <a
                     href={project.live}
                     target="_blank"
-                    className="px-6 py-3 rounded-full bg-cyan-400 text-black font-semibold hover:bg-cyan-300 transition"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="px-6 py-3 rounded-full bg-cyan-400 text-black font-semibold hover:bg-cyan-300 transition duration-300"
                   >
 
                     Live Demo
 
                   </a>
 
+                  {/* GitHub */}
+
                   <a
                     href={project.github}
                     target="_blank"
-                    className="px-6 py-3 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 transition"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="px-6 py-3 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 transition duration-300"
                   >
 
                     GitHub
@@ -156,15 +110,20 @@ function Projects() {
 
               <div className="flex flex-col justify-center">
 
-               <Link to={`/projects/${project.title}`}>
+                {/* Title */}
 
-  <h2 className="text-5xl font-semibold mb-6 hover:text-cyan-300 transition cursor-pointer">
+                <Link to={`/projects/${project.id}`}>
 
-    {project.title}
+                  <h2 className="text-5xl font-semibold mb-6 hover:text-cyan-300 transition cursor-pointer">
 
-  </h2>
+                    {project.title}
 
-</Link>
+                  </h2>
+
+                </Link>
+
+                {/* Description */}
+
                 <p className="text-gray-300 text-lg leading-relaxed mb-8">
 
                   {project.description}
@@ -190,7 +149,7 @@ function Projects() {
 
                 </div>
 
-                {/* Learned */}
+                {/* What I Learned */}
 
                 <div className="mb-8">
 
@@ -208,7 +167,7 @@ function Projects() {
 
                 </div>
 
-                {/* Skills */}
+                {/* Skills Implemented */}
 
                 <div>
 
@@ -220,7 +179,7 @@ function Projects() {
 
                   <p className="text-gray-300 leading-relaxed">
 
-                    {project.skills}
+                    {project.challenges}
 
                   </p>
 

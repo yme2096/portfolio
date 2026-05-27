@@ -107,69 +107,75 @@ function Contact() {
 
             {/* Form */}
 
-  <form
+ <form
   className="space-y-8"
- onSubmit={async (e) => {
 
-  e.preventDefault()
+  onSubmit={async (e) => {
 
-  const formData = {
+    e.preventDefault()
 
-    name: e.target.name.value,
+    const formData = {
 
-    email: e.target.email.value,
+      name: e.target.name.value,
 
-    message: e.target.message.value
+      email: e.target.email.value,
 
-  }
+      message: e.target.message.value
 
-  try {
+    }
 
-    /* Send To Backend */
+    try {
 
-    const response = await fetch(
-     https://portfolio-7744.onrender.com,
-      {
+      /* Send To Backend */
 
-        method: "POST",
+      const response = await fetch(
 
-        headers: {
-          "Content-Type": "application/json"
-        },
+        "https://portfolio-7744.onrender.com/contact",
 
-        body: JSON.stringify(formData)
+        {
 
-      }
-    )
+          method: "POST",
 
-    const data = await response.json()
+          headers: {
+            "Content-Type": "application/json"
+          },
 
-    console.log(data)
+          body: JSON.stringify(formData)
 
-    /* WhatsApp Message */
+        }
 
-    const whatsappMessage =
+      )
+
+      const data = await response.json()
+
+      console.log(data)
+
+      /* WhatsApp Message */
+
+      const whatsappMessage =
 `Name: ${formData.name}%0AEmail: ${formData.email}%0A%0AMessage:%0A${formData.message}`
 
-    /* Open WhatsApp */
+      /* Open WhatsApp */
 
-    window.open(
-      `https://wa.me/916300070859?text=${whatsappMessage}`
-    )
+      window.open(
+        `https://wa.me/916300070859?text=${whatsappMessage}`
+      )
 
-    /* Reset Form */
+      /* Reset Form */
 
-    e.target.reset()
+      e.target.reset()
 
-  } catch (error) {
+      alert("Message Sent Successfully 🚀")
 
-    console.log(error)
+    } catch (error) {
 
-    alert("Something went wrong")
+      console.log(error)
 
-  }
+      alert("Something went wrong")
 
-}}
+    }
+
+  }}
 >
 
   {/* Name */}
@@ -178,7 +184,7 @@ function Contact() {
 
     <label className="block text-gray-300 mb-3">
 
-     Your Name
+      Your Name
 
     </label>
 
@@ -197,7 +203,7 @@ function Contact() {
 
     <label className="block text-gray-300 mb-3">
 
-    Your Email
+      Your Email
 
     </label>
 
@@ -240,7 +246,6 @@ function Contact() {
   </button>
 
 </form>
-
           </div>
 
         </div>
