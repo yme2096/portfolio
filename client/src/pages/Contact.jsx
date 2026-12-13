@@ -2,7 +2,7 @@ function Contact() {
 
   return (
 
-    <div className="min-h-screen bg-black text-white relative overflow-hidden px-10 py-24">
+    <div className="min-h-screen bg-black text-white relative overflow-hidden px-4 py-12 sm:px-8 sm:py-20">
 
       {/* Glow Effects */}
 
@@ -14,9 +14,9 @@ function Contact() {
 
         {/* Heading */}
 
-        <div className="text-center mb-24">
+        <div className="text-center mb-12">
 
-          <h1 className="text-6xl font-bold mb-6">
+          <h1 className="text-4xl sm:text-6xl font-bold mb-6">
 
             Contact <span className="text-cyan-400">Me</span>
 
@@ -32,13 +32,13 @@ function Contact() {
 
         {/* Main Grid */}
 
-        <div className="grid md:grid-cols-2 gap-16 items-center">
+        <div className="grid md:grid-cols-2 gap-8 items-center">
 
           {/* Left Side */}
 
           <div>
 
-            <h2 className="text-5xl font-semibold leading-tight mb-10">
+            <h2 className="text-3xl sm:text-4xl font-semibold leading-tight mb-10">
 
               Let's Talk About Your Next Project
 
@@ -85,7 +85,7 @@ function Contact() {
                   LinkedIn
                 </p>
 
-                <p className="text-gray-300">
+                <p className="break-all text-gray-300">
                   linkedin.com/in/jayachandrareddy-dev
                 </p>
 
@@ -97,7 +97,7 @@ function Contact() {
 
           {/* Right Side */}
 
-          <div className="bg-white/5 border border-white/10 backdrop-blur-2xl rounded-[35px] p-10">
+          <div className="bg-white/5 border border-white/10 backdrop-blur-2xl rounded-2xl p-5 sm:p-8">
 
             <h2 className="text-4xl font-semibold mb-10">
 
@@ -114,13 +114,14 @@ function Contact() {
 
     e.preventDefault()
 
+    const form = e.currentTarget
     const formData = {
 
-      name: e.target.name.value,
+      name: form.name.value,
 
-      email: e.target.email.value,
+      email: form.email.value,
 
-      message: e.target.message.value
+      message: form.message.value
 
     }
 
@@ -146,30 +147,26 @@ function Contact() {
 
       )
 
-      const data = await response.json()
-
-      console.log(data)
+      if (!response.ok) throw new Error("Contact request failed")
 
       /* WhatsApp Message */
 
       const whatsappMessage =
-`Name: ${formData.name}%0AEmail: ${formData.email}%0A%0AMessage:%0A${formData.message}`
+encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`)
 
       /* Open WhatsApp */
 
       window.open(
-        `https://wa.me/916300070859?text=${whatsappMessage}`
+        `https://wa.me/916300070859?text=${whatsappMessage}`, "_blank", "noopener,noreferrer"
       )
 
       /* Reset Form */
 
-      e.target.reset()
+      form.reset()
 
       alert("Message Sent Successfully 🚀")
 
-    } catch (error) {
-
-      console.log(error)
+    } catch {
 
       alert("Something went wrong")
 
@@ -182,7 +179,7 @@ function Contact() {
 
   <div>
 
-    <label className="block text-gray-300 mb-3">
+    <label htmlFor="contact-name" className="block text-gray-300 mb-3">
 
       Your Name
 
@@ -191,6 +188,8 @@ function Contact() {
     <input
       type="text"
       name="name"
+      id="contact-name"
+      required
       placeholder="Enter your name"
       className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 outline-none focus:border-cyan-400 transition"
     />
@@ -201,7 +200,7 @@ function Contact() {
 
   <div>
 
-    <label className="block text-gray-300 mb-3">
+    <label htmlFor="contact-email" className="block text-gray-300 mb-3">
 
       Your Email
 
@@ -210,6 +209,8 @@ function Contact() {
     <input
       type="email"
       name="email"
+      id="contact-email"
+      required
       placeholder="Enter your email"
       className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 outline-none focus:border-cyan-400 transition"
     />
@@ -220,7 +221,7 @@ function Contact() {
 
   <div>
 
-    <label className="block text-gray-300 mb-3">
+    <label htmlFor="contact-message" className="block text-gray-300 mb-3">
 
       Tell Me About Your Project
 
@@ -229,6 +230,8 @@ function Contact() {
     <textarea
       rows="6"
       name="message"
+      id="contact-message"
+      required
       placeholder="Write your message..."
       className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 outline-none focus:border-cyan-400 transition resize-none"
     ></textarea>

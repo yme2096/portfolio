@@ -1,0 +1,88 @@
+name: Portfolio checks
+on:
+  push:
+    branches: [main, 'portfolio/**']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  client:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: client
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - run: npm install --no-save --package-lock=false playwright@1.58.2
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          npm run preview -- --host 127.0.0.1 &
+          for attempt in {1..20}; do
+            if curl --silent --fail http://127.0.0.1:4173/ >/dev/null; then break; fi
+            sleep 1
+          done
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict'
+          import { chromium } from 'playwright'
+
+          const browser = await chromium.launch()
+          try {
+            for (const width of [360, 768, 1440]) {
+              const page = await browser.newPage({ viewport: { width, height: 900 } })
+              const errors = []
+              page.on('pageerror', (error) => errors.push(error.message))
+              await page.goto('http://127.0.0.1:4173/')
+              const nav = page.getByRole('navigation')
+              await nav.getByRole('link', { name: 'Projects' }).click()
+              assert.equal(await page.getByRole('article').count(), 7)
+              const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)
+              assert.equal(overflow, false, 'Projects page overflows at ' + width)
+              await page.screenshot({ path: 'projects-' + width + '.png', fullPage: true })
+
+              await page.getByRole('button', { name: 'Local development' }).click()
+              assert.equal(await page.getByRole('article').count(), 1)
+              assert.equal(await page.getByRole('link', { name: /Live Demo/ }).count(), 0)
+              await page.getByRole('link', { name: 'ApplyPilot', exact: true }).click()
+              await page.getByRole('heading', { name: 'ApplyPilot', exact: true }).waitFor()
+              await page.reload()
+              await page.getByRole('heading', { name: 'ApplyPilot', exact: true }).waitFor()
+
+              await nav.getByRole('link', { name: 'About' }).click()
+              await page.getByRole('heading', { name: 'Technical skills' }).waitFor()
+              await nav.getByRole('link', { name: 'Contact' }).click()
+              await page.getByRole('textbox', { name: 'Your Email' }).waitFor()
+              await page.goto('http://127.0.0.1:4173/projects/nonexistent')
+              await page.getByRole('heading', { name: 'Project not found' }).waitFor()
+              assert.deepEqual(errors, [])
+              await page.close()
+              console.log('Navigation, filters, detail routes and layout passed at ' + width + 'px')
+            }
+
+            const page = await browser.newPage()
+            await page.goto('http://127.0.0.1:4173/projects')
+            const demos = await page.getByRole('link', { name: /Live Demo/ }).evaluateAll((links) => links.map((link) => link.href))
+            assert.equal(demos.length, 6)
+            const checks = await Promise.allSettled(demos.map(async (url) => {
+              const response = await page.request.get(url, { timeout: 90000 })
+              assert.ok(response.ok(), url + ' returned ' + response.status())
+              console.log('Demo reachable: ' + url)
+            }))
+            const failed = checks.filter((result) => result.status === 'rejected')
+            assert.equal(failed.length, 0, failed.map((result) => String(result.reason)).join('\n'))
+          } finally {
+            await browser.close()
+          }
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portfolio-screenshots
+          path: client/projects-*.png

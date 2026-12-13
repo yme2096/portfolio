@@ -2,17 +2,17 @@ import chatHome from "../assets/chatapp/Home-Page.png"
 import shopHome from "../assets/shopsmart/Home Page.png"
 import portfolioHome from "../assets/portfolio/Home page.png"
 
-const projectData = [
+const existingProjects = [
 
   {
     id: "realtime-chat-app",
 
-    title: "Production Real-Time Chat Application",
+    title: "Real-Time Chat Application",
 
     image: chatHome,
 
     description:
-      "A production-ready full stack real-time chat application with Socket.IO, JWT authentication, MongoDB Atlas, Redis caching, Cloudinary uploads and real-time audio/video communication.",
+      "A full-stack messaging application with Socket.IO, JWT authentication, MongoDB Atlas, Redis caching, Cloudinary uploads and real-time audio/video communication.",
 
     tech: [
       "React",
@@ -64,7 +64,7 @@ const projectData = [
     image: shopHome,
 
     description:
-      "A fully functional full stack MERN ecommerce platform inspired by Amazon and Flipkart with authentication, admin dashboard, Razorpay payments and cloud deployment.",
+      "A MERN ecommerce application with product administration, a shopping cart, authentication and Razorpay integration.",
 
     tech: [
       "React",
@@ -108,7 +108,7 @@ const projectData = [
     image: portfolioHome,
 
     description:
-      "Modern futuristic portfolio website with React frontend, Node.js backend, MySQL database and WhatsApp integration.",
+      "A React portfolio with project detail pages and an Express/MySQL contact workflow with WhatsApp integration.",
 
     tech: [
       "React",
@@ -143,4 +143,106 @@ const projectData = [
 
 ]
 
-export default projectData
+
+const featuredProjects = [
+  {
+    "id": "notepilot",
+    "title": "NotePilot",
+    "category": "Meeting assistant",
+    "status": "Public demo",
+    "demo": "https://notepilot-yme2096.onrender.com",
+    "description": "Turn recorded meetings into searchable transcripts, summaries and timestamped notes with on-device speech recognition.",
+    "tech": [
+      "React",
+      "TypeScript",
+      "Spring Boot",
+      "PostgreSQL",
+      "Whisper",
+      "Chrome MV3"
+    ],
+    "features": [
+      "Microphone and shared-tab recording",
+      "On-device multilingual transcription",
+      "Timestamped summaries and meeting minutes",
+      "Chrome extension recording and WebM handoff"
+    ],
+    "github": "https://github.com/yme2096/NotePilot"
+  },
+  {
+    "id": "supportiq",
+    "title": "SupportIQ",
+    "category": "Customer support SaaS",
+    "status": "Public demo",
+    "demo": "https://supportiq-frontend-uu7f.onrender.com",
+    "description": "A multi-tenant support workspace that answers customer questions from company documents and hands conversations off to agents when needed.",
+    "tech": [
+      "React",
+      "Spring Boot",
+      "PostgreSQL",
+      "pgvector",
+      "WebSocket",
+      "Gemini"
+    ],
+    "features": [
+      "Tenant-scoped knowledge and customer chat",
+      "Retrieval-augmented answers with citations",
+      "Human-agent escalation and ticket assignment",
+      "Agent dashboards and company analytics"
+    ],
+    "github": "https://github.com/yme2096/SupportIQ"
+  },
+  {
+    "id": "vetassist",
+    "title": "VetAssist",
+    "category": "Veterinary assistance",
+    "status": "Restricted demo",
+    "demo": "https://vetassist-rc-web.onrender.com/",
+    "description": "An English and Telugu livestock health support platform with animal records, guided symptom intake and veterinarian discovery.",
+    "tech": [
+      "React",
+      "Spring Boot",
+      "PostgreSQL",
+      "Flyway",
+      "Docker"
+    ],
+    "features": [
+      "English and Telugu farmer workflows",
+      "Farm and animal health records",
+      "Rule-based emergency screening",
+      "Verified veterinarian directory"
+    ],
+    "github": "https://github.com/yme2096/VetAssist",
+    "notes": "Release-candidate demo. AI assessment depends on provider configuration."
+  },
+  {
+    "id": "applypilot",
+    "title": "ApplyPilot",
+    "category": "Job application tools",
+    "status": "Local • In development",
+    "description": "Manage resume versions, discover jobs and track applications in a candidate-controlled workspace.",
+    "tech": [
+      "React",
+      "Spring Boot",
+      "PostgreSQL",
+      "Redis",
+      "Docker",
+      "Chrome MV3"
+    ],
+    "features": [
+      "Private resume uploads and version management",
+      "Job ingestion from supported sources and feeds",
+      "Application tracking and review bundles",
+      "Chrome form preparation and optional local AI drafting"
+    ],
+    "github": "https://github.com/yme2096/ApplyPilot",
+    "notes": "Local development build. Live browser-extension behavior on employer sites remains unverified."
+  }
+]
+
+const categories = ["Real-time communication", "Ecommerce", "Portfolio"]
+
+export default [...featuredProjects, ...existingProjects.map((project, index) => ({
+  ...project,
+  category: categories[index],
+  status: "Public demo",
+}))]
