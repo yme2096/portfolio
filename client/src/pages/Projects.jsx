@@ -1,203 +1,64 @@
-import { motion } from "framer-motion"
+import { useState } from "react"
 import { Link } from "react-router-dom"
+import ProjectLinks from "../components/ProjectLinks"
 import projectData from "../data/projectData"
 
-function Projects() {
+const filters = [
+  { label: "All projects", matches: () => true },
+  { label: "Public demos", matches: (project) => Boolean(project.demo ?? project.live) },
+  { label: "Local development", matches: (project) => !(project.demo ?? project.live) },
+]
+
+export default function Projects() {
+  const [filter, setFilter] = useState(filters[0])
+  const visibleProjects = projectData.filter(filter.matches)
 
   return (
-
-    <div className="min-h-screen bg-black text-white relative overflow-hidden px-10 py-24">
-
-      {/* Glow Effects */}
-
-      <div className="absolute top-[-100px] left-[-100px] w-[300px] h-[300px] bg-cyan-500 opacity-20 blur-[120px] rounded-full"></div>
-
-      <div className="absolute bottom-[-100px] right-[-100px] w-[300px] h-[300px] bg-blue-500 opacity-20 blur-[120px] rounded-full"></div>
-
-      {/* Heading */}
-
-      <div className="text-center mb-24 relative z-10">
-
-        <h1 className="text-6xl font-bold mb-6">
-
-          My <span className="text-cyan-400">Projects</span>
-
-        </h1>
-
-        <p className="text-gray-300 text-xl">
-
-          Full stack projects showcasing development and problem solving skills.
-
-        </p>
-
-      </div>
-
-      {/* Project Cards */}
-
-      <div className="space-y-16 relative z-10">
-
-        {projectData.map((project, index) => (
-
-          <motion.div
-            key={project.id}
-
-            initial={{ opacity: 0, y: 60 }}
-
-            whileInView={{ opacity: 1, y: 0 }}
-
-            transition={{ duration: 0.7, delay: index * 0.2 }}
-
-            viewport={{ once: true }}
-
-            whileHover={{
-              scale: 1.02,
-              y: -10
-            }}
-
-            className="bg-white/5 border border-white/10 backdrop-blur-2xl rounded-[35px] p-12 hover:shadow-[0_0_40px_rgba(0,255,255,0.15)] transition duration-500"
+    <section className="mx-auto max-w-7xl px-4 py-12 sm:px-8 sm:py-20">
+      <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">Projects</h1>
+      <p className="mt-4 max-w-2xl text-lg text-slate-300">
+        Full-stack applications spanning AI workflows, real-time communication and ecommerce.
+      </p>
+      <div role="group" aria-label="Filter projects" className="my-8 flex flex-wrap gap-3">
+        {filters.map((option) => (
+          <button
+            key={option.label}
+            type="button"
+            aria-pressed={filter === option}
+            onClick={() => setFilter(option)}
+            className="rounded-full border border-slate-600 px-4 py-2 text-sm font-semibold hover:border-cyan-300 aria-pressed:border-cyan-300 aria-pressed:bg-cyan-300 aria-pressed:text-slate-950 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-300"
           >
-
-            <div className="grid md:grid-cols-2 gap-14">
-
-              {/* Left Side */}
-
-              <div>
-
-               {/* Project Image */}
-
-<img
-  src={project.image}
-  alt={project.title}
-  className="h-72 w-full object-cover rounded-3xl mb-8 border border-white/10"
-/>
-                {/* Buttons */}
-
-                <div className="flex gap-5">
-
-                  {/* Live Demo */}
-
-                  <a
-                    href={project.live}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    className="px-6 py-3 rounded-full bg-cyan-400 text-black font-semibold hover:bg-cyan-300 transition duration-300"
-                  >
-
-                    Live Demo
-
-                  </a>
-
-                  {/* GitHub */}
-
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    className="px-6 py-3 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 transition duration-300"
-                  >
-
-                    GitHub
-
-                  </a>
-
-                </div>
-
-              </div>
-
-              {/* Right Side */}
-
-              <div className="flex flex-col justify-center">
-
-                {/* Title */}
-
-                <Link to={`/projects/${project.id}`}>
-
-                  <h2 className="text-5xl font-semibold mb-6 hover:text-cyan-300 transition cursor-pointer">
-
-                    {project.title}
-
-                  </h2>
-
-                </Link>
-
-                {/* Description */}
-
-                <p className="text-gray-300 text-lg leading-relaxed mb-8">
-
-                  {project.description}
-
-                </p>
-
-                {/* Tech Stack */}
-
-                <div className="flex flex-wrap gap-4 mb-10">
-
-                  {project.tech.map((item, i) => (
-
-                    <div
-                      key={i}
-                      className="px-5 py-3 rounded-full bg-cyan-400/10 border border-cyan-300/20 text-cyan-200"
-                    >
-
-                      {item}
-
-                    </div>
-
-                  ))}
-
-                </div>
-
-                {/* What I Learned */}
-
-                <div className="mb-8">
-
-                  <h3 className="text-cyan-300 text-2xl mb-3">
-
-                    What I Learned
-
-                  </h3>
-
-                  <p className="text-gray-300 leading-relaxed">
-
-                    {project.learned}
-
-                  </p>
-
-                </div>
-
-                {/* Skills Implemented */}
-
-                <div>
-
-                  <h3 className="text-cyan-300 text-2xl mb-3">
-
-                    Skills Implemented
-
-                  </h3>
-
-                  <p className="text-gray-300 leading-relaxed">
-
-                    {project.challenges}
-
-                  </p>
-
-                </div>
-
-              </div>
-
-            </div>
-
-          </motion.div>
-
+            {option.label}
+          </button>
         ))}
-
       </div>
-
-    </div>
-
+      <p className="sr-only" role="status">{visibleProjects.length} projects shown</p>
+      <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        {visibleProjects.map((project) => (
+          <article key={project.id} className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-800 bg-slate-950">
+            {project.image && (
+              <img src={project.image} alt={`${project.title} screenshot`} loading="lazy" className="aspect-video w-full border-b border-slate-800 object-contain" />
+            )}
+            <div className="flex flex-1 flex-col p-5 sm:p-6">
+              <p className="text-sm font-medium text-cyan-200">{project.category} · {project.status}</p>
+              <h2 className="mt-2 text-2xl font-semibold">
+                <Link className="rounded hover:text-cyan-200 focus-visible:outline-2 focus-visible:outline-cyan-300" to={`/projects/${project.id}`}>{project.title}</Link>
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-slate-300">{project.description}</p>
+              <ul aria-label="Technology stack" className="mt-5 flex flex-wrap gap-2">
+                {project.tech.map((technology) => (
+                  <li key={technology} className="rounded-md bg-slate-800 px-2 py-1 text-xs text-slate-100">{technology}</li>
+                ))}
+              </ul>
+              <ul className="mb-6 mt-5 list-disc space-y-1 pl-5 text-sm text-slate-300">
+                {(project.highlights ?? project.features.slice(0, 4)).map((feature) => <li key={feature}>{feature}</li>)}
+              </ul>
+              {project.notes && <p className="mb-5 text-sm text-slate-400">{project.notes}</p>}
+              <div className="mt-auto"><ProjectLinks project={project} /></div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
   )
 }
-
-export default Projects

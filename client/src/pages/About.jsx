@@ -1,217 +1,49 @@
-import { motion } from "framer-motion"
+const skillGroups = [
+  ["Languages", ["Java", "JavaScript", "TypeScript", "SQL"]],
+  ["Frontend", ["React", "Vite", "Tailwind CSS", "Chrome Manifest V3"]],
+  ["Backend and data", ["Spring Boot", "Node.js", "Express", "PostgreSQL", "MySQL", "MongoDB", "Redis", "Flyway"]],
+  ["Project technologies", ["REST APIs", "Socket.IO", "WebRTC", "pgvector", "Whisper", "Docker", "Git", "Render", "Vercel"]],
+]
 
-function About() {
-
+export default function About() {
   return (
-
-    <motion.div
-      className="min-h-screen bg-black text-white relative overflow-hidden px-10 py-24"
-
-      initial={{ opacity: 0, y: 40 }}
-
-      animate={{ opacity: 1, y: 0 }}
-
-      transition={{ duration: 0.8 }}
-    >
-
-      {/* Glow Effects */}
-
-      <div className="absolute top-[-100px] left-[-100px] w-[300px] h-[300px] bg-cyan-500 opacity-20 blur-[120px] rounded-full"></div>
-
-      <div className="absolute bottom-[-100px] right-[-100px] w-[300px] h-[300px] bg-blue-500 opacity-20 blur-[120px] rounded-full"></div>
-
-      <div className="relative z-10 max-w-7xl mx-auto">
-
-        {/* Heading */}
-
-        <div className="text-center mb-24">
-
-          <h1 className="text-6xl font-bold mb-6">
-
-            About <span className="text-cyan-400">Me</span>
-
-          </h1>
-
-          <p className="text-gray-300 text-xl max-w-3xl mx-auto leading-relaxed">
-
-            Passionate full stack developer focused on building
-            scalable modern applications and immersive digital experiences.
-
-          </p>
-
-        </div>
-
-        {/* Main Grid */}
-
-        <div className="grid md:grid-cols-2 gap-16 items-center mb-28">
-
-          {/* Left Side */}
-
-          <div className="bg-white/5 border border-white/10 backdrop-blur-2xl rounded-[35px] p-12">
-
-            <h2 className="text-4xl font-semibold mb-8">
-
-              My Journey
-
-            </h2>
-
-            <p className="text-gray-300 text-lg leading-relaxed mb-8">
-
-              Started learning programming with a strong interest
-              in software development, problem solving and modern technologies.
-
-            </p>
-
-            <p className="text-gray-300 text-lg leading-relaxed mb-8">
-
-              Focused on Java, DSA, React and full stack development
-              while building production-level projects like realtime chat applications,
-              ecommerce platforms and cloud deployed systems.
-
-            </p>
-
-            <p className="text-gray-300 text-lg leading-relaxed">
-
-              Focused on building scalable full stack applications,
-              real-time communication systems and modern user experiences
-              while continuously improving backend engineering and problem solving skills.
-
-            </p>
-
-          </div>
-
-          {/* Right Side */}
-
-          <div className="grid grid-cols-2 gap-8">
-
-            <div className="bg-white/5 border border-white/10 backdrop-blur-xl rounded-[30px] p-10 text-center">
-
-              <h2 className="text-5xl font-bold text-cyan-300 mb-4">
-
-                20+
-
-              </h2>
-
-              <p className="text-gray-300">
-
-                Technologies Learned
-
-              </p>
-
-            </div>
-
-            <div className="bg-white/5 border border-white/10 backdrop-blur-xl rounded-[30px] p-10 text-center">
-
-              <h2 className="text-5xl font-bold text-cyan-300 mb-4">
-
-                4+
-
-              </h2>
-
-              <p className="text-gray-300">
-
-                Production Projects Built
-
-              </p>
-
-            </div>
-
-            <div className="bg-white/5 border border-white/10 backdrop-blur-xl rounded-[30px] p-10 text-center">
-
-              <h2 className="text-5xl font-bold text-cyan-300 mb-4">
-
-                DSA
-
-              </h2>
-
-              <p className="text-gray-300">
-
-                Problem Solving Focus
-
-              </p>
-
-            </div>
-
-            <div className="bg-white/5 border border-white/10 backdrop-blur-xl rounded-[30px] p-10 text-center">
-
-              <h2 className="text-5xl font-bold text-cyan-300 mb-4">
-
-                Full Stack
-
-              </h2>
-
-              <p className="text-gray-300">
-
-                Development Path
-
-              </p>
-
-            </div>
-
-          </div>
-
-        </div>
-
-        {/* Skills Section */}
-
-        <div>
-
-          <h2 className="text-5xl font-semibold text-center mb-20">
-
-            Skills & <span className="text-cyan-400">Technologies</span>
-
-          </h2>
-
-          <div className="flex flex-wrap justify-center gap-6">
-
-            {[
-              "React",
-              "Java",
-              "Node.js",
-              "Express.js",
-              "MongoDB",
-              "MySQL",
-              "Socket.IO",
-              "WebRTC",
-              "Redis",
-              "JWT Authentication",
-              "Cloudinary",
-              "Tailwind CSS",
-              "REST APIs",
-              "Framer Motion",
-              "Git & GitHub",
-              "Full Stack Development",
-              "DSA",
-              "Deployment",
-              "Vercel",
-              "Render"
-            ].map((skill, index) => (
-
-              <motion.div
-                key={index}
-
-                whileHover={{
-                  scale: 1.08
-                }}
-
-                className="px-8 py-4 rounded-full bg-cyan-400/10 border border-cyan-300/20 text-cyan-200 text-lg backdrop-blur-xl"
-              >
-
-                {skill}
-
-              </motion.div>
-
-            ))}
-
-          </div>
-
-        </div>
-
+    <section className="mx-auto max-w-5xl px-4 py-12 sm:px-8 sm:py-20">
+      <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">About me</h1>
+      <p className="mt-5 max-w-3xl text-lg leading-relaxed text-slate-300">
+        I’m Jayachandra Reddy Mahasamudram, a B.Tech computer science student at KL University. I build Spring Boot APIs and React interfaces, with project experience in relational databases, browser extensions, real-time communication and AI features grounded in application data.
+      </p>
+      <div className="mt-10 grid gap-5 md:grid-cols-2">
+        <section className="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+          <h2 className="text-xl font-semibold">Education and certifications</h2>
+          <ul className="mt-4 space-y-2 text-slate-300">
+            <li>B.Tech, Computer Science and Engineering · KL University · Expected 2028</li>
+            <li>Intermediate · 967/1000</li>
+            <li>SSC · 578/600</li>
+            <li>AWS Certified Solutions Architect – Associate</li>
+            <li>ServiceNow CIS–Data Foundations</li>
+          </ul>
+        </section>
+        <section className="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+          <h2 className="text-xl font-semibold">Achievements</h2>
+          <ul className="mt-4 list-disc space-y-2 pl-5 text-slate-300">
+            <li>Solved 100+ data structures and algorithms problems across coding platforms.</li>
+            <li>Led a 10-member hackathon team that built a full-stack prototype in 24 hours.</li>
+            <li>Built and publicly deployed multiple applications using AI-assisted workflows.</li>
+          </ul>
+          <a className="mt-4 inline-block text-cyan-200 underline underline-offset-4" href="https://leetcode.com/u/yme2096/">LeetCode profile</a>
+        </section>
       </div>
-
-    </motion.div>
-
+      <h2 className="mb-5 mt-12 text-2xl font-semibold">Technical skills</h2>
+      <div className="grid gap-5 md:grid-cols-2">
+        {skillGroups.map(([group, skills]) => (
+          <section key={group} className="rounded-2xl border border-slate-800 bg-slate-950 p-6">
+            <h3 className="font-semibold">{group}</h3>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {skills.map((skill) => <li key={skill} className="rounded-md bg-slate-800 px-2.5 py-1 text-sm text-slate-100">{skill}</li>)}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </section>
   )
 }
-
-export default About
