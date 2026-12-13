@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   client:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: client
@@ -21,8 +21,8 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run build
-      - run: npm install --no-save --package-lock=false playwright@1.58.2
-      - run: npx playwright install --with-deps chromium
+      - run: npm install --prefix "$RUNNER_TEMP/portfolio-browser" --no-save playwright@1.58.2
+      - run: "$RUNNER_TEMP/portfolio-browser/node_modules/.bin/playwright" install --with-deps chromium
       - run: |
           npm run preview -- --host 127.0.0.1 &
           for attempt in {1..20}; do
@@ -31,7 +31,7 @@ jobs:
           done
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict'
-          import { chromium } from 'playwright'
+          const { chromium } = await import(process.env.RUNNER_TEMP + '/portfolio-browser/node_modules/playwright/index.mjs')
 
           const browser = await chromium.launch()
           try {
@@ -59,6 +59,20 @@ jobs:
               await page.getByRole('heading', { name: 'Technical skills' }).waitFor()
               await nav.getByRole('link', { name: 'Contact' }).click()
               await page.getByRole('textbox', { name: 'Your Email' }).waitFor()
+              assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth), false)
+              await page.getByRole('textbox', { name: 'Your Name' }).fill('Portfolio QA')
+              await page.getByRole('textbox', { name: 'Your Email' }).fill('qa@example.test')
+              await page.getByRole('textbox', { name: 'Tell Me About Your Project' }).fill('Mocked contact test & validation')
+              await page.route('https://portfolio-7744.onrender.com/contact', async (route) => {
+                assert.equal(route.request().method(), 'POST')
+                assert.equal(route.request().postDataJSON().email, 'qa@example.test')
+                await route.fulfill({ status: 200, json: { success: true } })
+              })
+              await page.evaluate(() => { window.open = (url) => { window.testWhatsAppUrl = url } })
+              page.once('dialog', (dialog) => dialog.accept())
+              await page.getByRole('button', { name: 'Send Message' }).click()
+              await page.waitForFunction(() => window.testWhatsAppUrl?.includes('%26'))
+              assert.equal(await page.getByRole('textbox', { name: 'Your Email' }).inputValue(), '')
               await page.goto('http://127.0.0.1:4173/projects/nonexistent')
               await page.getByRole('heading', { name: 'Project not found' }).waitFor()
               assert.deepEqual(errors, [])
@@ -75,8 +89,33 @@ jobs:
               assert.ok(response.ok(), url + ' returned ' + response.status())
               console.log('Demo reachable: ' + url)
             }))
+            const repositories = await page.getByRole('link', { name: /GitHub repository for/ }).evaluateAll((links) => links.map((link) => link.href))
+            assert.equal(new Set(repositories).size, 7)
+            assert.ok(repositories.every((url) => url.startsWith('https://github.com/yme2096/')))
             const failed = checks.filter((result) => result.status === 'rejected')
             assert.equal(failed.length, 0, failed.map((result) => String(result.reason)).join('\n'))
+            if (process.env.GITHUB_REF === 'refs/heads/main') {
+              const production = 'https://portfolio-one-pi-33.vercel.app'
+              let released = false
+              for (let attempt = 0; attempt < 24; attempt++) {
+                try {
+                  await page.goto(production + '/projects', { timeout: 15000 })
+                  await page.getByRole('heading', { name: 'NotePilot', exact: true }).waitFor({ timeout: 3000 })
+                  assert.equal(await page.getByRole('article').count(), 7)
+                  released = true
+                  break
+                } catch {
+                  await new Promise((resolve) => setTimeout(resolve, 5000))
+                }
+              }
+              assert.equal(released, true, 'Updated Projects page did not appear on Vercel')
+              await page.goto(production + '/projects/applypilot')
+              await page.getByRole('heading', { name: 'ApplyPilot', exact: true }).waitFor()
+              assert.equal(await page.getByRole('link', { name: /Live Demo/ }).count(), 0)
+              await page.goto(production + '/')
+              await page.getByRole('heading', { name: 'Hi, I’m Jayachandra.' }).waitFor()
+              console.log('Production homepage, seven project cards and direct detail route verified: ' + production)
+            }
           } finally {
             await browser.close()
           }
